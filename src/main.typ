@@ -274,78 +274,109 @@
 
   So many ways to skin a cat...
   #set text(size: 25pt)
-  #cbox[
-    What do you use to *write*?
-    - *Why*?
+
+  #uncover("2-")[
+    #cbox[
+      What do you use to *write*?
+      - *Why*?
+    ]
+  ]
+
+
+  #grid(
+    columns: (50%, 1fr),
+    column-gutter: 1cm,
+    [
+      #uncover("3-")[
+        Probably #hl[Overleaf]? 🍃
+        #image("assets/overleaf-example.png")
+      ]
+    ],
+    [
+      #uncover("4-")[
+
+        #image("assets/texlive-example.png")
+        #align(right)[
+          Maybe #hl[TeXLive]? 🤔 \
+          Likely #hl[VS Cod(e|ium)]? 🪟
+        ]
+      ]
+    ],
+  )
+
+  #uncover("5-")[
+    #place(bottom + right, move(dx: -2cm, dy: -8cm, rotate(90deg, text(
+      size: 50pt,
+      weight: "black",
+      ":~)",
+    ))))
+
+  ]
+
+  #uncover("6-")[
+
+    #place(bottom + right, move(dx: -21cm, dy: -5cm, rotate(90deg, text(
+      size: 50pt,
+      weight: "black",
+      ":~/",
+    ))))
+  ]
+]
+
+#sl(title: "Software as a service")[
+  #uncover("2-")[
+    Also known as #hl[SaaS] is a cloud computing model
+    - Basically anytime you run an #hl[application] or #hl[program] in a browser
+    - Has pros and cons
+  ]
+
+  #uncover("3-")[
+    I'm not trying to say #hl[don't use Overleaf]
+    - AGPL software \<3 https://github.com/overleaf/overleaf #h(1fr) (idea for
+      Godot?)
+    - In the short term, it is #hl[much more productive]
   ]
 
   #grid(
     columns: (50%, 1fr),
     column-gutter: 1cm,
     [
-      Probably #hl[Overleaf]? 🍃
-      #image("assets/overleaf-example.png")
+      #uncover("4-")[
+
+        #align(center, image(
+          "assets/clipboard_2025-09-25-19-59-05.png",
+          width: 100%,
+        ))
+      ]
     ],
     [
-      #image("assets/texlive-example.png")
-      #align(right)[
-        Maybe #hl[TeXLive]? 🤔 \
-        Likely #hl[VS Cod(e|ium)]? 🪟
+      #uncover("4-")[
+        But if you become too used to their service... \
+        #h(1fr) ... it'll cost you.
+      ]
+      #v(1cm)
+
+      #uncover("5-")[
+        The aim of #hl[this talk] is not to convince you one way or another
+        - But to show you what else you can do #hl[if you have the time] to set
+          it up
+        - Everything is a #hl[trade off]
       ]
     ],
   )
 
-  #place(bottom + right, move(dx: -2cm, dy: -8cm, rotate(90deg, text(
-    size: 50pt,
-    weight: "black",
-    ":~)",
-  ))))
-  #place(bottom + right, move(dx: -21cm, dy: -5cm, rotate(90deg, text(
-    size: 50pt,
-    weight: "black",
-    ":~/",
-  ))))
-]
-
-#sl(title: "Software as a service")[
-  Also known as #hl[SaaS] is a cloud computing model
-  - Basically anytime you run an #hl[application] or #hl[program] in a browser
-  - Has pros and cons
-
-  I'm not trying to say #hl[don't use Overleaf]
-  - AGPL software \<3 https://github.com/overleaf/overleaf #h(1fr) (idea for
-    Godot?)
-  - In the short term, it is #hl[much more productive]
-
-  #grid(
-    columns: (50%, 1fr),
-    column-gutter: 1cm,
-    [
-      #align(center, image(
-        "assets/clipboard_2025-09-25-19-59-05.png",
-        width: 100%,
-      ))
-    ],
-    [
-      But if you become too used to their service... \
-      #h(1fr) ... it'll cost you.
-      #v(1cm)
-
-      The aim of #hl[this talk] is not to convince you one way or another
-      - But to show you what else you can do #hl[if you have the time] to set it up
-      - Everything is a #hl[trade off]
-    ],
-  )
-
-  #cbox[
-    #set align(center)
-    Make up your own mind :)
+  #uncover("6-")[
+    #cbox[
+      #set align(center)
+      Make up your own mind :)
+    ]
   ]
 ]
 
 #sl(title: "Running local")[
   #image("assets/personal-setup.png")
 
+  #uncover("2-")[
   #place(bottom + left, move(
     dy: -10cm,
     dx: 7cm,
@@ -356,7 +387,9 @@
       "Vim",
     )),
   ))
+  ]
 
+  #uncover("3-")[
   #place(bottom + left, move(
     dy: -9cm,
     dx: 14cm,
@@ -367,7 +400,9 @@
       "Okular",
     )),
   ))
+  ]
 
+  #uncover("4-")[
   #place(bottom + left, move(
     dy: -15cm,
     dx: 1cm,
@@ -378,29 +413,41 @@
       "Makefile",
     )),
   ))
+  ]
 
+  #uncover("5-")[
   Everything backup up with `git` to #hl[two remote] registries
+  ]
 ]
 
 #sl(title: "Tracking progress")[
   Because the code #hl[lives on my machine], I can #hl[interact] with it
   using #hl[tools] we've covered in the Developer Group
 
+  #uncover("2-")[
   E.g. #hl[Git Hooks] (see #link(
     "https://github.com/astro-group-bristol/python-template",
   )[Hattie's Python Template])
   - Typst #hl[can't log] during compilation
   - Word count only visible in the compiled PDF
   - Use `pdftotext` (part of Tex Live):
+  ]
+
+  #uncover("3-")[
   #align(center)[
     ```bash
     $ pdftotext main.pdf - | grep "Total Word Count" | cut -d' ' -f 4
     46672
     ```
   ]
+  ]
+
+  #uncover("4-")[
   Bake it in with the #hl[`prepare-commit-msg` hook] so that `git`
   #hl[automatically adds] information to my commits
+  ]
 
+  #uncover("5-")[
   #align(center)[
     ```
     commit 467a5293976a3b7f7c775f5c42c36c8c18410f89
@@ -413,8 +460,8 @@
         Placeholders: 21
     ```
   ]
-
   Using #hl[`git-interpret-trailers(1)`] to add structured #hl[key-value] pairs
+  ]
 ]
 
 #sl[
@@ -424,10 +471,15 @@
     git log --format='%(trailers:key=Total-Word-Count)' | grep -v "^$"
     ```
   ]
-  Dump it to a data file and use a small #hl[GNU Plot] script
 
+  #uncover("2-")[
+  Dump it to a data file and use a small #hl[GNU Plot] script
   #align(center, image("assets/gnu-plot-progress.png", width: 12cm))
+  ]
+
+  #uncover("3-")[
   - Curves of #hl[best fit] to track my progress
+  ]
 ]
 
 #sl(title: "Word count != completion")[
@@ -440,93 +492,117 @@
   ]
   where #hl[`STATUS`] is one of #hl[`(todo|progress|done)`].
 
-  Wrote \~150 lines of Python to #hl[extract this] information and #hl[summarise
-    it] in various ways (using RegEx, see #link(
-    "https://github.com/astro-group-bristol/developer-group/issues/14",
-  )[Joe's talk])
+  #uncover("2-")[
+    Wrote \~150 lines of Python to #hl[extract this] information and
+    #hl[summarise it] in various ways (using RegEx, see #link(
+      "https://github.com/astro-group-bristol/developer-group/issues/14",
+    )[Joe's talk])
+  ]
   #grid(
     columns: (50%, 1fr),
     [
       #set align(center)
-      ```
-      $ python meta/progress.py
-      -- Progress summary --
-      Total sections  : 80
-      In-progress     : 0
-      Done            : 80
-      Todo            : 0
+      #uncover("3-")[
+        ```
+        $ python meta/progress.py
+        -- Progress summary --
+        Total sections  : 80
+        In-progress     : 0
+        Done            : 80
+        Todo            : 0
 
-      % done          : 100.00
-      % progress      : 0.00
-      Total % (est)   : 100.00
-      ```
+        % done          : 100.00
+        % progress      : 0.00
+        Total % (est)   : 100.00
+        ```
+      ]
     ],
     [
-      #image("assets/progress-list.png")
+      #uncover("4-")[
+        #image("assets/progress-list.png")
+      ]
     ],
   )
-  - Similar to an #hl[Advent of Code] parsing problem
+  #uncover("5-")[
+    - Similar to an #hl[Advent of Code] parsing problem
+  ]
 ]
 
 #sl(title: "Snippets")[
   Writing is an #hl[endurance task]
   - The #hl[easier] you can make it, the #hl[longer you can work]
 
+  #uncover("2-")[
+    Finger gymnastics is #hl[mental tedium]
+    - Interrupting a thought to think about how to insert something isn't good
+  ]
 
-  Finger gymnastics is #hl[mental tedium]
-  - Interrupting a thought to think about how to insert something isn't good
-
-  Your editor likely supports something like #hl[snippets]
-  - Like a structured auto-complete that you define
-
-  #grid(
-      columns: (50%, 1fr),
-      [
-        #align(center)[
-  ```typst
-  PLA<Enter>
-
-  becomes
-
-  #addfigure(PLACEHOLDER, caption:[
-    #todo[TODO]
-  ]) <$0>
-  ```
-]
-
-  #hl[Cast a wide net]: it is #hl[easier to delete] code or text than it is to #hl[insert it]
-      ],
-      [
-        #set align(center)
-  ```typst
-  em<Enter> becomes #emph[$1] $0
-
-  gri<Enter>
-
-  becomes
+  #uncover("3-")[
+    Your editor likely supports something like #hl[snippets]
+    - Like a structured auto-complete that you define
+  ]
 
   #grid(
-      columns: (50%, 1fr),
-      [
-        $0
-      ],
-      [
+    columns: (50%, 1fr),
+    [
+      #align(center)[
+        #uncover("4-")[
+          ```typst
+          PLA<Enter>
+
+          becomes
+
+          #addfigure(PLACEHOLDER, caption:[
+            #todo[TODO]
+          ]) <$0>
+          ```
+        ]
       ]
-  )
-  ```
+
+      #uncover("5-")[
+        #hl[Cast a wide net]: it is #hl[easier to delete] code or text than it
+        is to #hl[insert it]
       ]
+    ],
+    [
+      #set align(center)
+      #uncover("4-")[
+        ```typst
+        em<Enter> becomes #emph[$1] $0
+
+        gri<Enter>
+
+        becomes
+
+        #grid(
+            columns: (50%, 1fr),
+            [
+              $0
+            ],
+            [
+            ]
+        )
+        ```
+      ]
+    ],
   )
 
-  Automate the boring things in a #hl[predictable way], minimises frustration #h(1fr) AI :\(
+  #uncover("5-")[
+    Automate the boring things in a #hl[predictable way], minimises frustration
+    #h(1fr) AI :\(
+  ]
 ]
 
 #sl(title: "ADSQ")[
   #hl[NASA/ADS] is maybe the best thing in astronomy / astrophysics
   - But the website is too modern and horrible
 
+  #uncover("2-")[
   #hl[Tools] for doing #hl[genuinely useful] things:
   - #link("https://github.com/astro-group-bristol/tex-tech")[astro-group-bristol/tex-tech]
+  ]
 
+  #uncover("3-")[
   `adsq.py` is a CLI for #hl[querying ADS] for papers and citations
   ```bash
   $ adsq --author Fabian --year 1989 --author White Cygnus
@@ -546,6 +622,7 @@
   ```
 
   Combine with `grep` or `less` to view interactively
+  ]
 ]
 
 #sl(title: "Citations")[
@@ -573,9 +650,12 @@
 
   Aside: `pc` is one of my #hl[aliases] which expands to `tee /dev/tty | wl-copy`
 
+
+  #uncover("2-")[
   #cbox[
     By using command line tools, you get a *`history` for free*!
     - Tip: `fzf` for reverse-history search (#link("https://github.com/junegunn/fzf")[junegunn/fzf])
+  ]
   ]
 ]
 
@@ -635,7 +715,10 @@
 
   #h(1fr) #hl[This works for anything!]
 
+
+  #uncover("2-")[
   #v(1fr) Fergus should do a demo of this now.
+  ]
 ]
 
 #sl(title: "Long running compute")[
@@ -670,6 +753,7 @@
   We've had talks on using #hl[GIMP] (see #link("https://github.com/astro-group-bristol/developer-group/issues/95")[Joe's talk])
   - Also an informal session on using #hl[Inkscape]
 
+  #uncover("2-")[
   Touch up annotations and labels
   - Also #hl[reduce file sizes] (`Ctrl-a` to select all and `Ctrl-l` to simplify)
   - Make your own "publication quality" figures
@@ -681,14 +765,19 @@
   #align(center, image("assets/xray-binaries.png", width: 100%))
       ],
       [
+        #uncover("3-")[
         Have a single #hl[plotting template] that you reuse on all figures
         - Ensure the font size matches the rest of your document
+        ]
 
+        #uncover("4-")[
         For the #hl[Julia] users
         - It's very easy to modify the display backends
         - Get it to #hl[save every figure] you make!
+        ]
       ]
   )
+  ]
 ]
 
 #sl[
@@ -742,6 +831,8 @@
 
   #text(weight: "black", size: 120pt)[Pub?]
 
+  #uncover("2-")[
   #place(bottom+left, image("./assets/raffle.png"))
+  ]
 
 ]
